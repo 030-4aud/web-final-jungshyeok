@@ -1,0 +1,192 @@
+/* board.css : 보드(index.html) 전용 모양입니다. #1, #3의 카드 디자인(평점 배지, hover, ♥)을 옮겨 왔습니다. */
+
+:root {
+  --accent: #b45309;    /* 내 인생영화관 호박색 */
+  --badge: #ffc107;     /* #1의 노란 평점 배지 */
+}
+
+/* 도구 막대 : 검색창, 보기, 정렬, 개수, 찜 모두 지우기 (#3) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.toolbar input[type="search"],
+.toolbar select {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.toolbar input[type="search"] {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.toolbar fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 2px 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.toolbar legend {
+  padding: 0 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.toolbar .counts {
+  margin: 0;
+}
+
+#clearLiked {
+  padding: 6px 12px;
+  border: 1px solid var(--error);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--error);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 카드 격자: 칸 너비 150px 이상, 화면이 넓어지면 열 수가 늘어남(360px에서 가로 스크롤 없음) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 14px;
+}
+
+/* 카드 한 장 : 누르면 상세로(board.js의 보드 클릭 리스너) */
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.25);
+  border-color: var(--accent);
+}
+
+.card h2 {
+  margin: 8px 10px 2px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.card .year {
+  margin: 0 10px 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* 평점 배지(포스터 오른쪽 위), 8점 이상은 빨강(#3의 .hot) */
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--badge);
+  color: #222222;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card.hot .badge {
+  background: #ff5a5f;
+  color: #ffffff;
+}
+
+/* ♥ 찜 버튼(평점 배지 아래), 찜하면 빨강 */
+.like {
+  position: absolute;
+  top: 40px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.like.liked {
+  color: #ff5a5f;
+}
+
+/* 장르별 인생영화 칸 */
+.picks-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.picks-head p {
+  flex: 1 1 260px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.picks-head select {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.picks {
+  margin-bottom: 28px;
+}
+
+.genre-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.my-star {
+  margin: 0 10px;
+  color: #b45309;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.my-review {
+  margin: 2px 10px 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.section-title {
+  margin: 8px 0 12px;
+  font-size: 1.3rem;
+}

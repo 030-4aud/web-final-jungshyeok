@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고지 : 내 인생영화관</title>
+  <link rel="stylesheet" href="common.css">
+</head>
+<body>
+  <!-- 공용 헤더: common.js가 채웁니다 -->
+  <header id="site-header"></header>
+
+  <main>
+    <h1>고지</h1>
+
+    <section>
+      <h2>출처와 라이선스</h2>
+      <ul>
+        <li>This product uses the TMDB API but is not endorsed or certified by TMDB. 영화 목록, 상세 정보, 포스터는 TMDB(<a href="https://www.themoviedb.org">https://www.themoviedb.org</a>)에서 가져옵니다.</li>
+        <li>어제 박스오피스는 영화진흥위원회 영화관입장권 통합전산망(KOBIS, <a href="https://www.kobis.or.kr">https://www.kobis.or.kr</a>) 오픈 API에서 가져옵니다.</li>
+        <li>플러스원 "평론가 점수 비교"는 영화를 찾을 때 TMDB를, 평론가 점수와 감독, 출연, 수상 내역은 OMDb API(<a href="https://www.omdbapi.com">https://www.omdbapi.com</a>)를 씁니다. OMDb 자료의 이용 조건은 CC BY-NC 4.0(비상업 이용)입니다.</li>
+        <li>보드의 "장르별 인생영화"에 적힌 별점과 한 줄 평은 제가 직접 쓴 것입니다(config.js의 MY_PICKS).</li>
+        <li>PR로 받은 동료 페이지의 API 이름, 제공기관, 이용 조건은 각 페이지 폴더의 README.md에 있습니다(받을 때마다 이곳에 한 줄씩 더합니다).</li>
+        <li>포스터는 모두 TMDB 이미지 주소(image.tmdb.org)로 불러오며 이 사이트에 저장하지 않습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>키 관리 방법</h2>
+      <ul>
+        <li>키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이기 때문입니다(소스 보기, F12 Network). 플러스원 페이지의 키는 그 폴더의 keys.js(pages/jungshyeok/keys.js)에 있습니다.</li>
+        <li>그래서 무료 교육용 키만 씁니다. 결제 정보가 연결된 키, 비밀번호, 토큰은 넣지 않습니다. 학기가 끝나면 키를 다시 발급받습니다.</li>
+        <li>실서비스라면 키를 브라우저에 보내지 않고 서버(백엔드나 서버리스 함수)가 쥐고 대신 호출합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>입력값의 행방</h2>
+      <ul>
+        <li>보드의 검색어는 TMDB 요청 주소에 담겨 TMDB로 가고, 이 사이트에는 저장되지 않습니다.</li>
+        <li>박스오피스는 어제 날짜만 KOBIS로 보내고, 포스터를 찾으려고 영화 이름을 TMDB로 보냅니다.</li>
+        <li>상세 페이지는 영화 번호를 TMDB로 보냅니다.</li>
+        <li>플러스원에 적은 영화 제목은 TMDB로 가고, 그 영화의 IMDb 번호(예: tt0111161)가 OMDb로 갑니다. 이 사이트에는 저장되지 않습니다.</li>
+        <li>동료 페이지에 입력하는 값이 어느 API로 가는지는 그 페이지의 README.md를 보고 받을 때마다 이곳에 더합니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>저장값 지우는 법</h2>
+      <ul>
+        <li>찜은 이 브라우저의 localStorage(final-liked)에만 있고, 보드의 "찜 모두 지우기" 버튼으로 지웁니다.</li>
+        <li>플러스원은 브라우저에 아무것도 저장하지 않습니다.</li>
+        <li>동료 페이지가 저장하는 값이 있으면 그 페이지의 README.md를 보고 이곳에 함께 적습니다.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 공용 푸터: common.js가 채웁니다 -->
+  <footer id="site-footer"></footer>
+
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!--
+  기말 프로젝트 기획서 양식 : web-final/plan/index.html
+  1. 이 파일을 내 web-final 저장소의 plan 폴더 안에 둡니다(주소 https://내아이디.github.io/web-final/plan/).
+  2. TODO 주석이 붙은 곳마다, 노란 점선 상자(class="todo")를 지우고 내 내용을 씁니다.
+     (VS Code 확장 Todo Tree를 쓰면 TODO 줄이 한 목록으로 모입니다. 없으면 Ctrl+Shift+F로 TODO 검색)
+  3. 끝낸 TODO 주석 줄과 노란 상자는 지웁니다. 노란 상자가 남아 있으면 화면 맨 위에 "남은 TODO" 띠가 보입니다.
+  4. 그림 파일(call.png, sketch-board.jpg, sketch-plusone.jpg)은 이 index.html과 같은 plan 폴더에 넣습니다.
+     파일 이름이 src와 똑같으면 저절로 보입니다(대소문자와 확장자까지 같게).
+  5. 일곱 항목의 번호와 순서는 바꾸지 않습니다. 색과 글꼴 같은 디자인은 바꿔도 됩니다.
+  6. 대표 요청 주소의 키 자리에는 대문자 KEY라고 적습니다. 실제 키는 keys.js 한 곳에만 둡니다.
+  7. 다 쓰면 커밋, 동기화 ⇒ 13주차 수업 시작 전까지 저장소 주소와 기획서 주소를 LMS 과제로 제출합니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 : 내 인생영화관</title>
+  <style>
+    /* 기획서 양식 스타일 : 12주차 4차시 27장 예시와 같은 모양. 바꿔도 됩니다 */
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    /* 주소창 모양 틀 : 주소 줄 + 캡처 그림 */
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    /* 그림 : 파일이 아직 없으면 빗금 상자로 보임 */
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    /* TODO 상자 : 내 내용을 쓰면 지움 */
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p>내 인생영화관 / https://jungshyeok.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <ul>
+        <li>이름 : 정수혁</li>
+        <li>GitHub 아이디 : jungshyeok</li>
+        <li>사이트 이름 : 내 인생영화관</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <p><b>한 줄</b> : 볼 영화를 못 고르는 친구들에게 제가 장르별로 고른 인생영화를 제 별점과 한 줄 평으로 추천하고, 지금 상영 중인 영화와 평론가 점수까지 함께 보는 사이트</p>
+      <ul>
+        <li>보드 : 맨 위에 장르별 인생영화(장르 선택, 내 별점, 나의 한 줄 평), 그 아래 지금 상영 중 영화 카드(포스터, 평점 배지), 제목 검색(Enter로 TMDB 다시 요청), 평점순·최신순·제목순 정렬, ♥ 찜과 찜 모두 지우기</li>
+        <li>박스오피스 : KOBIS 어제 순위 10편(순위, 순위 변동, 어제 관객과 누적 관객)과 TMDB에서 찾은 포스터</li>
+        <li>상세 : 목록에 없던 장르, 상영시간, 태그라인과 줄거리, 인생영화면 "나의 평가"(내 별점과 한 줄 평), 평론가 점수 비교(플러스원)로 가는 버튼</li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <h2>3. 플러스원 페이지 : 평론가 점수 비교</h2>
+      <p>영화 제목을 적으면(또는 상세 페이지의 버튼) TMDB로 IMDb 번호를 찾고 OMDb에서 IMDb, 로튼토마토, 메타크리틱 점수를 받아 TMDB 관객 평점과 함께 막대로 비교하고, 감독, 출연, 수상 내역을 보여 줍니다.</p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>OMDb API(평론가 점수, 감독, 출연, 수상), 보조로 TMDB(영화 찾기, IMDb 번호, TMDB_KEY)</td>
+            <td>OMDb(omdbapi.com)</td>
+            <td><code>https://www.omdbapi.com/?i=tt0111161&amp;apikey=KEY</code></td>
+            <td><code>OMDB_KEY</code></td>
+            <td><span class="todo">TODO 받음 / 신청함(승인 대기)</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <!-- TODO 기획서 4: 주소창에서 대표 요청 주소를 부른 화면을 캡처해 plan 폴더에 call.png로 저장 -->
+      <figure>
+        <div class="shot">
+          <!-- TODO 기획서 4: 주소 줄에는 내가 부른 주소를 쓰되 키 자리는 KEY -->
+          <div class="bar">https://www.omdbapi.com/?i=tt0111161&amp;apikey=KEY</div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : Title "The Shawshank Redemption"과 Ratings 배열(Internet Movie Database 9.3/10, Rotten Tomatoes 89%, Metacritic 82/100), Director, Awards</figcaption>
+      </figure>
+      <!-- TODO 기획서 4: 안내문 9.5절 카탈로그 밖 API를 쓸 때만 아래 figure를 남기고 console.png를 넣음. 카탈로그 안 API만 쓰면 아래 figure를 통째로 지움 -->
+      <figure>
+        <img src="console.png" alt="콘솔 fetch 성공 화면">
+        <figcaption>console.png : 개발자 도구 Console에서 위 주소를 fetch로 불러 빨간 오류(CORS) 없이 응답이 보이는 화면</figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <!-- TODO 기획서 5: 보드와 플러스원 페이지 스케치 2장(손그림 사진도 됨). jpg가 아니면 src의 확장자를 바꿈 -->
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.jpg" alt="보드 화면 스케치">
+          <figcaption>보드 : 맨 위에 장르 상자와 인생영화 카드(내 별점, 한 줄 평), 아래에 검색창, 정렬 상자, 찜 개수와 찜 모두 지우기, 상영 중 포스터 카드 격자</figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : 위에 영화 제목 입력창과 "점수 보기" 버튼, 아래에 포스터 왼쪽 + 오른쪽에 점수 막대 4줄(IMDb, 로튼토마토, 메타크리틱, TMDB)과 감독, 출연, 수상</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : 주말에 볼 영화를 고르는 동기, 평점을 보고 영화를 고르는 친구</li>
+        <li>왜 쓸모 : 어느 사이트에서든 영화 제목 하나로 관객 평점과 평론가 점수를 한 화면에서 비교할 수 있음</li>
+        <li>받고 싶은 페이지 : 원작 도서 찾기, 오늘 날씨에 맞는 영화 추천</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : 13주차 스타터 올리기, OMDb 키 발급, 주소창과 콘솔 호출 확인 / 14주차 장르별 인생영화와 나의 평가, 보드 검색·정렬·찜, 상세, 박스오피스 포스터 매칭, 플러스원 평론가 점수 비교 완성, PR 보내기 / 15주차 PR 주고받기, 고지 페이지와 README, 발표 준비</li>
+        <li>OMDb 무료 키는 하루 1,000번이라 동료 사이트에서도 내 키를 쓰다 보면 넘칠 수 있음 ⇒ 넘치면 오류 문구에 이유를 보여 주고, 키를 다시 받아 pages/jungshyeok/keys.js를 바꿔 수정 PR을 보낸다</li>
+        <li>IMDb 번호가 없거나 OMDb에 평론가 점수가 없는 영화(최근 한국 영화 등)가 있음 ⇒ "평론가 점수가 아직 없습니다" 빈 결과 문구와 TMDB 관객 평점만 보여 준다</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // 남은 TODO 상자 수를 화면 맨 위에 알려 줌(다 지우면 띠가 사라짐). 이 script는 지우지 않아도 됩니다
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+/* style.css : 이 플러스원 페이지만의 모양(../../common.css 다음에 읽혀 덮어씀).
+   공용 파일(common.css)과 다른 폴더의 파일은 고치지 않습니다. */
+
+.intro {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+/* 입력 줄 : 좁은 화면에서는 버튼이 아래로 */
+.search-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.search-row button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #b45309;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 결과 칸 : 좁은 화면은 위아래, 640px 이상은 포스터 왼쪽 */
+.result {
+  margin-top: 16px;
+}
+
+.compare {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.compare .poster,
+.compare .poster-fallback {
+  width: min(220px, 100%);
+  border-radius: 10px;
+}
+
+.compare h2 {
+  margin: 0 0 12px;
+  font-size: 1.3rem;
+}
+
+.compare h2 span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+/* 점수 막대 */
+.scores {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.scores li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr 4.5rem;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-name {
+  font-size: 0.9rem;
+}
+
+.score-bar {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.score-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #b45309;
+}
+
+.score-num {
+  font-weight: 700;
+  text-align: right;
+}
+
+.compare dt {
+  margin-top: 8px;
+  color: #b45309;
+  font-weight: 700;
+}
+
+.compare dd {
+  margin: 2px 0 0;
+}
+
+@media (min-width: 640px) {
+  .compare {
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+  }
+}
+
+@media (max-width: 400px) {
+  .scores li {
+    grid-template-columns: 1fr 4rem;
+  }
+  .score-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

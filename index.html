@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 인생영화관</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <!-- 공용 헤더: common.js가 서비스 이름과 메뉴를 채웁니다(이름은 config.js) -->
+  <header id="site-header"></header>
+
+  <main>
+    <h1>장르별 인생영화</h1>
+    <!-- 내 인생영화 : board.js가 config.js MY_PICKS의 영화를 TMDB로 불러와 내 별점, 나의 평가와 함께 그림 -->
+    <div class="picks-head">
+      <p>제가 장르마다 아끼는 영화와 저만의 별점, 한 줄 평입니다.</p>
+      <label for="pickGenre">장르</label>
+      <select id="pickGenre">
+        <option value="all">전체</option>
+      </select>
+    </div>
+    <section id="picks" class="board picks"></section>
+
+    <h2 id="boardTitle" class="section-title">지금 상영 중</h2>
+
+    <!-- 도구 막대 : 실습과제 #3의 toolbar를 옮겨 와 보드에 맞게 고친 것 -->
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="영화 제목 검색 후 Enter" aria-label="영화 제목 검색">
+      <fieldset id="viewFilter">
+        <legend>보기</legend>
+        <label><input type="radio" name="view" value="all" checked> 전체</label>
+        <label><input type="radio" name="view" value="liked"> 찜한 영화</label>
+      </fieldset>
+      <label for="sort">정렬</label>
+      <select id="sort">
+        <option value="rating">평점순</option>
+        <option value="date">최신 개봉순</option>
+        <option value="title">제목 가나다순</option>
+      </select>
+      <p class="counts"><span id="count"></span>, 찜 <span id="likeCount">0</span>편</p>
+      <button type="button" id="clearLiked">찜 모두 지우기</button>
+    </div>
+
+    <!-- 상태 문구(로딩, 빈 결과, 오류)는 setState가 보드 바로 위에 만들어 넣습니다 -->
+    <section id="board" class="board"></section>
+  </main>
+
+  <!-- 공용 푸터: common.js가 TMDB 고지를 채웁니다 -->
+  <footer id="site-footer"></footer>
+
+  <!-- 순서: 설정 ⇒ 키(keys.js의 키가 비면 샘플 모드) ⇒ 샘플 ⇒ 공용 도구 ⇒ 이 페이지 -->
+  <script src="config.js"></script>
+  <script src="keys.js"></script>
+  <script src="sample.js"></script>
+  <script src="common.js"></script>
+  <script src="board.js"></script>
+</body>
+</html>

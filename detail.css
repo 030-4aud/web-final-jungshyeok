@@ -1,0 +1,83 @@
+/* detail.css : 상세(detail.html) 전용 모양입니다. #1 상세 페이지의 dl 목록 디자인을 옮겨 왔습니다. */
+
+:root {
+  --accent: #b45309;
+}
+
+.back {
+  margin: 16px 0 0;
+}
+
+/* 영화 정보: 좁은 화면은 위아래로, 640px 이상은 포스터 왼쪽 + 글 오른쪽 */
+#detail {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+#detail .poster,
+#detail .poster-fallback {
+  width: min(300px, 100%);
+  border-radius: 12px;
+}
+
+#detail h1 {
+  margin-top: 0;
+}
+
+.tagline {
+  margin: -4px 0 12px;
+  color: var(--muted);
+  font-style: italic;
+}
+
+#detail dl {
+  margin: 0;
+}
+
+#detail dt {
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#detail dd {
+  margin: 2px 0 0;
+}
+
+/* 플러스원으로 가는 버튼 */
+.compare-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (min-width: 640px) {
+  #detail {
+    grid-template-columns: 300px 1fr;
+    align-items: start;
+  }
+}
+
+/* 나의 평가 상자(인생영화일 때만) */
+.my-box {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  background: #fff7ed;
+}
+
+.my-box h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.my-box p {
+  margin: 2px 0;
+}
